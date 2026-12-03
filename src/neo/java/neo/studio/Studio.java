@@ -23,8 +23,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * コマンド工房 (MCStacker / misode の代わりになるゲーム内のコマンド・NBT・データパックの編集画面)。
- * クリエイティブインベントリの左側面のタブ (サウンドブラウザのタブの上) から開く。設定 command_studio が OFF のときは、クリエイティブ画面を開いたときに
+ * コマンドヘルパー (MCStacker / misode の代わりになるゲーム内のコマンド・NBT・データパックの編集画面)。
+ * クリエイティブインベントリの右側面のタブ (サウンドブラウザのタブの下) から開く。設定 command_studio が OFF のときは、クリエイティブ画面を開いたときに
  * 設定を 1 回引いて何もしない (タブを作らない)。毎フレーム・毎 tick の処理は持たない (画面を開いている間だけ動く)。
  */
 public final class Studio {
@@ -43,10 +43,10 @@ public final class Studio {
         if (!(screen instanceof CreativeModeInventoryScreen) || !ModManagerConfig.COMMAND_STUDIO.getValue()) {
             return;
         }
-        // 左側面の下から並べる。サウンドブラウザのタブがあれば、その上
+        // 右側面の上から並べる。サウンドブラウザのタブがあれば、その下
         int index = ModManagerConfig.SOUND_BROWSER.getValue() ? 1 : 0;
-        ScreenWidgets.getWidgets(screen).add(new SideTab(SideTab.creativeLeftX(width), SideTab.creativeLeftY(height, index), icon(),
-                Component.translatable("neo.studio.tab"), false, true, () -> client.gui.setScreen(new StudioScreen(screen))));
+        ScreenWidgets.getWidgets(screen).add(new SideTab(SideTab.creativeRightX(width), SideTab.creativeRightY(height, index), icon(),
+                Component.translatable("neo.studio.tab"), false, false, () -> client.gui.setScreen(new StudioScreen(screen))));
     }
 
     /** タブのアイコン。MOD の初期化はアイテムの登録より前なので、画面を作る時に作る (クラスの初期化で作らない)。 */

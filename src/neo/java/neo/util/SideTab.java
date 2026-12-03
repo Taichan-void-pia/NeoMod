@@ -11,9 +11,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * クリエイティブインベントリなどの側面に縦に出るタブ (サウンドブラウザ・コマンド工房)。
+ * クリエイティブインベントリなどの側面に縦に出るタブ (サウンドブラウザ・コマンドヘルパー)。
  * バニラのレシピ本の横向きタブ (recipe_book/tab*.png、35 x 27) を使い、左側面ならそのまま、右側面なら左右反転して描く。
- * 選択中は本体と同じ色でつなげて描く。クリエイティブ画面の右上はステータス効果の表示と重なるので、入口のタブは左側面に置く。
+ * 選択中は本体と同じ色でつなげて描く。入口のタブはクリエイティブ画面の右側面に上から並べる (置く。
  */
 public final class SideTab extends AbstractButton {
     /** クリエイティブ画面の大きさ (26.3 の CreativeModeInventoryScreen のコンストラクタ: 195 x 136)。 */
@@ -41,13 +41,13 @@ public final class SideTab extends AbstractButton {
         this.action = action;
     }
 
-    /** クリエイティブ画面の左側面に、下から index 番目 (0 が一番下) のタブを置く x・y。 */
-    public static int creativeLeftX(int screenWidth) {
-        return (screenWidth - CREATIVE_WIDTH) / 2 - WIDTH + OVERLAP;
+    /** クリエイティブ画面の右側面に、上から index 番目 (0 が一番上) のタブを置く x・y。 */
+    public static int creativeRightX(int screenWidth) {
+        return (screenWidth - CREATIVE_WIDTH) / 2 + CREATIVE_WIDTH - OVERLAP;
     }
 
-    public static int creativeLeftY(int screenHeight, int index) {
-        return (screenHeight - CREATIVE_HEIGHT) / 2 + CREATIVE_HEIGHT - HEIGHT - 4 - STEP * index;
+    public static int creativeRightY(int screenHeight, int index) {
+        return (screenHeight - CREATIVE_HEIGHT) / 2 + 4 + STEP * index;
     }
 
     @Override

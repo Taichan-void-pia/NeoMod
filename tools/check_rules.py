@@ -34,7 +34,7 @@ ALLOWED_IMPORTS = (
 FORBIDDEN_IMPORTS = ("java.awt", "javax.swing", "javafx", "net.fabricmc.fabric.")
 # P-41: 機能スイッチの既定値 (これ以外の既定 ON は禁止。新しい機能は既定 OFF)
 EXPECTED_DEFAULTS = {
-    "command_studio": False,
+    "command_studio": True,
     "enchant_tooltip": False, "spawner_info": False, "spawner_glow": False, "spawner_range": False, "spawner_overlay": False,
     "free_look": True,
     "large_advancements": True, "zoom": True, "inventory_move": True, "screen_switch": True, "skin_layers": True, "world_map": True, "map_auto_markers": True, "skip_command_confirmation": True,
@@ -47,7 +47,7 @@ EXPECTED_DEFAULTS = {
 # P-26: NeoData / バニラの保管以外でファイルを書いてよいクラス
 # ModsScreen: ユーザーがドロップした Mod の jar を mods フォルダへコピーする機能 (データの保存ではない)
 # WorldInstaller: 配布ワールドの画面で「取得」を押した時に、取得したワールドを saves/ へ入れる (データの保存ではない)
-# studio.PackFiles: コマンド工房で作ったデータパックのファイルを、ワールドの datapacks/<パック名>/ の中へ保存する (データの保存ではない)
+# studio.PackFiles: コマンドヘルパーで作ったデータパックのファイルを、ワールドの datapacks/<パック名>/ の中へ保存する (データの保存ではない)
 WRITE_ALLOWED = ("neo.data.NeoData", "neo.fabric.NeoCore", "neo.menu.config.ModManagerConfigManager", "neo.menu.gui.ModsScreen", "neo.bundle.WorldInstaller",
                  "neo.studio.PackFiles")
 WRITE_PATTERNS = ("Files.write", "Files.writeString", "Files.newOutputStream", "NbtIo.write", "new FileWriter", "new FileOutputStream",

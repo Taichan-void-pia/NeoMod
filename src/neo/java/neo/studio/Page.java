@@ -7,7 +7,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-/** コマンド工房の 1 ページ。部品は init のたびに作り直し、内容 (編集中の値) はページのオブジェクトが持ち続ける。 */
+/** コマンドヘルパーの 1 ページ。部品は init のたびに作り直し、内容 (編集中の値) はページのオブジェクトが持ち続ける。 */
 abstract class Page {
     StudioScreen screen;
 

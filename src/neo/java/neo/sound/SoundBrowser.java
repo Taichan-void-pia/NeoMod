@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /**
- * サウンドブラウザ (クリエイティブインベントリの左側面の下のタブ。右上はステータス効果の表示と重なるため)。
+ * サウンドブラウザ (クリエイティブインベントリの右側面の一番上のタブ)。
  * 設定 sound_browser が OFF のときは、クリエイティブ画面を開いたときに設定を 1 回引いて何もしない (タブを作らない)。
  */
 public final class SoundBrowser {
@@ -35,8 +35,8 @@ public final class SoundBrowser {
         if (!(screen instanceof CreativeModeInventoryScreen) || !ModManagerConfig.SOUND_BROWSER.getValue()) {
             return;
         }
-        ScreenWidgets.getWidgets(screen).add(new SideTab(SideTab.creativeLeftX(width), SideTab.creativeLeftY(height, 0), icon(),
-                Component.translatable("neo.sound.tab"), false, true, () -> client.gui.setScreen(new SoundBrowserScreen(screen))));
+        ScreenWidgets.getWidgets(screen).add(new SideTab(SideTab.creativeRightX(width), SideTab.creativeRightY(height, 0), icon(),
+                Component.translatable("neo.sound.tab"), false, false, () -> client.gui.setScreen(new SoundBrowserScreen(screen))));
     }
 
     /** /playsound の本文 (先頭の / なし)。数値は小数 2 桁までで、末尾の 0 は省く。 */

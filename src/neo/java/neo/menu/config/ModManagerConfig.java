@@ -49,8 +49,8 @@ public class ModManagerConfig {
     /** サウンドブラウザ: クリエイティブインベントリの右側面のタブから、読み込み済みの音を一覧・試聴・/playsound をコピー (neo.sound)。 */
     public static final BooleanConfigOption SOUND_BROWSER = new BooleanConfigOption("sound_browser", true);
 
-    /** コマンド工房: クリエイティブインベントリの右側面のタブから、アイテム・エンティティ・ブロック・テキストのコマンド作成、NBT 編集、コマンドの検査、データパックの作成 (neo.studio)。 */
-    public static final BooleanConfigOption COMMAND_STUDIO = new BooleanConfigOption("command_studio", false);
+    /** コマンドヘルパー: クリエイティブインベントリの右側面のタブから、アイテム・エンティティ・ブロック・テキストのコマンド作成、NBT 編集、コマンドの検査、データパックの作成 (neo.studio)。 */
+    public static final BooleanConfigOption COMMAND_STUDIO = new BooleanConfigOption("command_studio", true);
 
     /** AFK シネマティックが始まるまでの放置時間。**10 秒単位**のスライダー (0 = オフ、1〜60 = 10 秒〜10 分。既定 18 = 3 分)。options.txt の neo_afk_cinematic_idle 行の値も、この単位の整数。 */
     public static final IntConfigOption AFK_CINEMATIC_IDLE = new IntConfigOption("afk_cinematic_idle", 18, 0, 60, ModManagerConfig::afkIdleText);
