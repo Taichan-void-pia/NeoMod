@@ -22,6 +22,12 @@ import org.joml.Vector3f;
  * 動きの回転は、Blockbench の表示と同じく x・y の符号を反対にして足す (z はそのまま)。位置は x の符号を反対にして足す。
  */
 final class BbModel {
+    /** ふつう (周りの明るさで描く)。 */
+    static final int MODE_DEFAULT = 0;
+    /** 光る (Blockbench の render_mode "emissive"。明かりを無視して明るく、透けた所は描かない)。 */
+    static final int MODE_EMISSIVE = 1;
+    /** 足し算で光る (render_mode "additive"。黒は描かれず、明るい所ほど明るく足される。クモの目と同じ)。 */
+    static final int MODE_ADDITIVE = 2;
     /** 骨。parent は親の番号 (無ければ -1)。親は必ず子より前に並ぶ。 */
     record Bone(String name, String uuid, int parent, float ox, float oy, float oz, float rx, float ry, float rz) {}
 
@@ -42,6 +48,10 @@ final class BbModel {
     final List<Quad> quads;
     final List<byte[]> textures;   // 埋め込みの PNG (無い絵は null)
     final List<String> textureNames;
+    /** 絵ごとの描き方 (MODE_*)。Blockbench の絵の render_mode から決める。 */
+    final int[] renderModes;
+    /** 絵ごとの、上に重ねて光らせる絵の番号 (名前が「元の名前_e」の絵)。無ければ -1。重ねる側の絵は、自分の四角を持たなければ単独では描かない。 */
+    final int[] glowLayers;
     final Map<String, Animation> animations;
     /** 合う生き物の種類 (例 minecraft:husk)。null ならどの種類でも。 */
     final String entityType;
@@ -50,12 +60,15 @@ final class BbModel {
     final int headBone;
 
     private BbModel(String id, List<Bone> bones, List<Quad> quads, List<byte[]> textures, List<String> textureNames,
+                    int[] renderModes, int[] glowLayers,
                     Map<String, Animation> animations, String entityType, NameMatcher name, float scale, int headBone) {
         this.id = id;
         this.bones = bones;
         this.quads = quads;
         this.textures = textures;
         this.textureNames = textureNames;
+        this.renderModes = renderModes;
+        this.glowLayers = glowLayers;
         this.animations = animations;
         this.entityType = entityType;
         this.name = name;
@@ -80,6 +93,7 @@ final class BbModel {
         List<byte[]> textures = new ArrayList<>();
         List<String> textureNames = new ArrayList<>();
         List<float[]> uvSize = new ArrayList<>();
+        List<Integer> modes = new ArrayList<>();
         Map<String, Integer> textureIndex = new HashMap<>();
         if (root.has("textures")) for (JsonElement e : root.getAsJsonArray("textures")) {
             JsonObject t = e.getAsJsonObject();
@@ -91,6 +105,8 @@ final class BbModel {
             textureIndex.put(str(t, "id", String.valueOf(textures.size())), textures.size());
             textures.add(png);
             textureNames.add(str(t, "name", "texture" + textures.size()));
+            String mode = str(t, "render_mode", "default");
+            modes.add("emissive".equals(mode) ? MODE_EMISSIVE : "additive".equals(mode) ? MODE_ADDITIVE : MODE_DEFAULT);
             float uw = t.has("uv_width") ? t.get("uv_width").getAsFloat() : defW, uh = t.has("uv_height") ? t.get("uv_height").getAsFloat() : defH;
             uvSize.add(new float[] {uw, uh});
         }
@@ -186,7 +202,27 @@ final class BbModel {
             }
             animations.put(aname, new Animation(aname, str(a, "loop", "once"), a.has("length") ? a.get("length").getAsFloat() : 0, tracks));
         }
-        return new BbModel(id, bones, quads, textures, textureNames, animations, entityType, NameMatcher.parse(nameRaw), scale, headBone);
+        // 重ねる光る絵: 「元の名前_e」(.png は除いて比べる) の絵を、元の絵の四角の上にもう 1 度、光らせて描く (OptiFine・Figura の _e と同じ決まり)
+        int[] renderModes = new int[textures.size()];
+        int[] glowLayers = new int[textures.size()];
+        Map<String, Integer> byName = new HashMap<>();
+        for (int i = 0; i < textures.size(); i++) {
+            renderModes[i] = modes.get(i);
+            glowLayers[i] = -1;
+            byName.putIfAbsent(baseName(textureNames.get(i)), i);
+        }
+        for (int i = 0; i < textures.size(); i++) {
+            String n = baseName(textureNames.get(i));
+            if (!n.endsWith("_e")) continue;
+            Integer base = byName.get(n.substring(0, n.length() - 2));
+            if (base != null && base != i && glowLayers[base] < 0) glowLayers[base] = i;
+        }
+        return new BbModel(id, bones, quads, textures, textureNames, renderModes, glowLayers, animations, entityType, NameMatcher.parse(nameRaw), scale, headBone);
+    }
+
+    private static String baseName(String name) {
+        String n = name.toLowerCase(Locale.ROOT);
+        return n.endsWith(".png") ? n.substring(0, n.length() - 4) : n;
     }
 
     private static void walk(JsonArray children, int parent, List<Bone> bones, Map<String, Integer> cubeBone) {
