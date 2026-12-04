@@ -19,7 +19,7 @@
 
 ## ❱ 導入【Introduction】
 
-1. Mod Loaderの[NeoClient](https://github.com/nemonowa/.Neo-Client)やFabricやForgeを入れた Minecraft 26.3 を用意する（Forgeは互換代替）
+1. Mod Loaderの[NeoClient](https://github.com/nemonowa/.Neo-Client)やFabric、Forgeを入れた Minecraft 26.3 を用意する（Forgeは互換代替）
 2. `neomod.jar` を `.minecraft/mods/` に置く
 3. 起動して、タイトル画面の「Mods」から設定を開く
 
