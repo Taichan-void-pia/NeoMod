@@ -55,7 +55,7 @@ import org.slf4j.LoggerFactory;
  * 切り替わりは 0.15 秒でつなぐ。once の動きは終わると元へ戻り、hold は最後の形で止まる。
  * <p>
  * 光る絵: Blockbench で絵の描き方 (render_mode) を「発光」(emissive) にした絵は明かりを無視して明るく、「加算」(additive) はクモの目と同じ足し算で描く。
- * 名前が「元の名前_e」の絵は、元の絵を貼った四角の上にもう 1 度、光らせて重ねる (透けた所は描かない。目・紋・刃の筋だけを描いた絵にする)。
+ * 名前が「元の名前_e」の絵は、元の絵を貼った四角の上にもう 1 度、光らせて重ねる (透けた所は描かない。目・紋・刃の筋だけを描いた絵にする。縦横の比を元の絵と揃えれば大きさは違ってよい。_e の絵を「加算」にすると足し算で重ねる)。
  * <p>
  * 機能のスイッチは「ランダムエンティティ互換」(random_entity_textures) と共通。合わない生き物・OFF の時は今までどおりバニラの形で描く。
  */
@@ -157,7 +157,8 @@ public final class BbEntityModels {
             int g = model.glowLayers[t];
             if (g < 0 || textures[g] == null) continue;
             final int tex = t;
-            RenderType type = RenderTypes.entityTranslucentEmissive(textures[g]);
+            // 重ねる絵自身を「加算」にしていれば足し算で光らせる (それ以外は発光)
+            RenderType type = model.renderModes[g] == BbModel.MODE_ADDITIVE ? RenderTypes.eyes(textures[g]) : RenderTypes.entityTranslucentEmissive(textures[g]);
             collector.order(1).submitCustomGeometry(pose, type, (last, vc) -> draw(model, tex, matrices, last, vc, FULL_BRIGHT, overlay, tint));
         }
         pose.popPose();
