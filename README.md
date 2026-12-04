@@ -10,7 +10,7 @@
 *Modification of NeoWorld.*
 
 ![Minecraft](https://img.shields.io/badge/Minecraft-26.3-62b47a)
-![Loader](https://img.shields.io/badge/loader-Fabric%20%2F%20Forge-dbd0b4)
+![Loader](https://img.shields.io/badge/loader-Neo%20%2F%20Fabric%20%2F%20Forge-dbd0b4)
 ![Java](https://img.shields.io/badge/Java-25-b07219)
 
 </div>
@@ -19,7 +19,7 @@
 
 ## ❱ 導入【Introduction】
 
-1. Fabric Loader（または Forge）を入れた Minecraft 26.3 を用意する（Fabric が基本。Forge は Mod の一覧画面・同梱パック・配布ワールドだけの互換対応）
+1. Mod Loaderの[NeoClient](https://github.com/nemonowa/.Neo-Client)やFabricやForgeを入れた Minecraft 26.3 を用意する（Forgeは互換代替）
 2. `neomod.jar` を `.minecraft/mods/` に置く
 3. 起動して、タイトル画面の「Mods」から設定を開く
 
