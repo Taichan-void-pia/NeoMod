@@ -90,7 +90,6 @@ public class ModManagerConfig {
     /** ワールドマップの全画面表示の状態 (地図を画面いっぱいに拡大し、左右の欄を隠す)。設定画面には出さず、options.txt の neo_map_fullscreen 行に覚える。 */
     @FileOnlyConfig
     public static final BooleanConfigOption MAP_FULLSCREEN = new BooleanConfigOption("map_fullscreen", false);
-    /** サウンドブラウザのお気に入り (サウンドイベントの ID)。options.txt の neo_sound_favorites 行。 */
     /** 音楽の音量 (0〜100%、既定 30)。音楽の画面のスライダーで変える。Mod の設定画面には並べない (options.txt の neo_music_volume 行)。 */
     @FileOnlyConfig
     public static final IntConfigOption MUSIC_VOLUME = new IntConfigOption("music_volume", 30, 0, 100, value -> Component.translatable("option.modmenu.music_volume.value", value));
@@ -100,6 +99,7 @@ public class ModManagerConfig {
     /** 音楽の再生リスト (neo.music.MusicPlaylist)。1 曲 = 1 要素 (並び順・曲名を含む符号化)。options.txt の neo_music_playlist 行。 */
     @FileOnlyConfig
     public static final StringSetConfigOption MUSIC_PLAYLIST = new StringSetConfigOption("music_playlist", new HashSet<>());
+    /** サウンドブラウザのお気に入り (サウンドイベントの ID)。options.txt の neo_sound_favorites 行。 */
     @FileOnlyConfig
     public static final StringSetConfigOption SOUND_FAVORITES = new StringSetConfigOption("sound_favorites", new HashSet<>());
     /** 一度リソースパックの一覧へ足した同梱パックの ID (neo.bundle.BuiltinPackSelection)。外した後に足し直さないために覚える。options.txt の neo_builtin_packs_seen 行。 */
