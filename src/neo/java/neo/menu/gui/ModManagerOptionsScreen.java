@@ -2,6 +2,7 @@ package neo.menu.gui;
 
 import neo.menu.config.ModManagerConfig;
 import neo.menu.config.ModManagerConfigManager;
+import neo.music.MusicPlayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.layouts.LinearLayout;
@@ -40,5 +41,8 @@ public class ModManagerOptionsScreen extends OptionsSubScreen {
     @Override
     public void removed() {
         ModManagerConfigManager.save();
+        if (!ModManagerConfig.MUSIC.getValue()) {
+            MusicPlayer.stop(); // 音楽を OFF にしたら、鳴っている曲も止める
+        }
     }
 }

@@ -66,6 +66,9 @@ public class ModManagerConfig {
 
     /** 読み込み画面の非表示: 起動・リソース再読み込みの赤い画面と、ワールド読み込み画面の描画だけを止める (neo.loading)。画面そのものは残るので、読み込み中の操作は通らない。 */
     public static final BooleanConfigOption HIDE_LOADING_SCREEN = new BooleanConfigOption("hide_loading_screen", true);
+    /** 音楽 (neo.music): クリエイティブ / インベントリの右側面に「音楽」タブを出し、YouTube のリンク・検索から曲を選んで流す。外部コマンドの yt-dlp と ffmpeg が必要 (jar には含めない)。既定は OFF。 */
+    public static final BooleanConfigOption MUSIC = new BooleanConfigOption("music", false);
+
 
     /** エンティティ移動の補間方式。 */
     public static final EnumConfigOption<InterpolationMode> ENTITY_INTERPOLATION = new EnumConfigOption<>("entity_interpolation",InterpolationMode.VANILLA);
@@ -88,6 +91,15 @@ public class ModManagerConfig {
     @FileOnlyConfig
     public static final BooleanConfigOption MAP_FULLSCREEN = new BooleanConfigOption("map_fullscreen", false);
     /** サウンドブラウザのお気に入り (サウンドイベントの ID)。options.txt の neo_sound_favorites 行。 */
+    /** 音楽の音量 (0〜100%、既定 30)。音楽の画面のスライダーで変える。Mod の設定画面には並べない (options.txt の neo_music_volume 行)。 */
+    @FileOnlyConfig
+    public static final IntConfigOption MUSIC_VOLUME = new IntConfigOption("music_volume", 30, 0, 100, value -> Component.translatable("option.modmenu.music_volume.value", value));
+    /** 音楽の曲名を HUD のどの隅に出すか (OFF なら出さない。neo.music.MusicHud)。音楽の画面のボタンで変える。Mod の設定画面には並べない (options.txt の neo_music_hud 行)。 */
+    @FileOnlyConfig
+    public static final EnumConfigOption<MusicHudPosition> MUSIC_HUD = new EnumConfigOption<>("music_hud", MusicHudPosition.TOP_LEFT);
+    /** 音楽の再生リスト (neo.music.MusicPlaylist)。1 曲 = 1 要素 (並び順・曲名を含む符号化)。options.txt の neo_music_playlist 行。 */
+    @FileOnlyConfig
+    public static final StringSetConfigOption MUSIC_PLAYLIST = new StringSetConfigOption("music_playlist", new HashSet<>());
     @FileOnlyConfig
     public static final StringSetConfigOption SOUND_FAVORITES = new StringSetConfigOption("sound_favorites", new HashSet<>());
     /** 一度リソースパックの一覧へ足した同梱パックの ID (neo.bundle.BuiltinPackSelection)。外した後に足し直さないために覚える。options.txt の neo_builtin_packs_seen 行。 */

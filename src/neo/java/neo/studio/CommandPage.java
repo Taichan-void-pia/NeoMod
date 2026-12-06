@@ -216,11 +216,11 @@ final class CommandPage extends Page {
     @Override
     boolean keyPressed(KeyEvent event) {
         // Tab で一番上の候補を入れる (チャット欄と同じ)
-        if (event.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_TAB && box != null && box.isFocused() && !suggestions.shown().isEmpty()) {
+        if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_TAB && box != null && box.isFocused() && !suggestions.shown().isEmpty()) {
             applySuggestion(suggestions.shown().get(0).value());
             return true;
         }
-        if (event.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER && box != null && box.isFocused() && !event.hasShiftDown()) {
+        if (event.key() == com.mojang.blaze3d.platform.InputConstants.KEY_RETURN && box != null && box.isFocused() && !event.hasShiftDown()) {
             run();
             return true;
         }

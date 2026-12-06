@@ -1,5 +1,6 @@
 package neo.util;
 
+import java.util.function.IntSupplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -32,13 +33,24 @@ public final class SideTab extends AbstractButton {
     private final boolean selected;
     private final boolean leftSide;
     private final Runnable action;
+    /** 画面の位置が途中で変わる画面 (インベントリのレシピ本の開閉など) 用。null なら、作ったときの位置のまま。 */
+    private final IntSupplier xSource;
+    private final IntSupplier ySource;
 
     public SideTab(int x, int y, ItemStack icon, Component tooltip, boolean selected, boolean leftSide, Runnable action) {
+        this(x, y, icon, tooltip, selected, leftSide, action, null, null);
+    }
+
+    /** 描くたびに、xSource / ySource から位置を引き直すタブ。 */
+    public SideTab(int x, int y, ItemStack icon, Component tooltip, boolean selected, boolean leftSide, Runnable action,
+            IntSupplier xSource, IntSupplier ySource) {
         super(x, y, WIDTH, HEIGHT, tooltip);
         this.icon = icon;
         this.selected = selected;
         this.leftSide = leftSide;
         this.action = action;
+        this.xSource = xSource;
+        this.ySource = ySource;
     }
 
     /** クリエイティブ画面の右側面に、上から index 番目 (0 が一番上) のタブを置く x・y。 */
@@ -57,6 +69,9 @@ public final class SideTab extends AbstractButton {
 
     @Override
     protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        if (xSource != null && ySource != null) {
+            setPosition(xSource.getAsInt(), ySource.getAsInt());
+        }
         int x = getX(), y = getY(), w = getWidth(), h = getHeight();
         int out = selected ? 2 : 0; // 選択中は 2px 外へ (バニラと同じスプライト)
         Identifier sprite = selected ? TAB_SELECTED_SPRITE : TAB_SPRITE;

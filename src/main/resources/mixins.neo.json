@@ -17,6 +17,7 @@
     "MixinServerGamePacketListenerImpl"
   ],
   "client": [
+    "MixinAbstractContainerScreenGeometry",
     "MixinAbstractContainerScreenSwitch",
     "MixinAdvancementTab",
     "MixinAdvancementTabType",
@@ -41,6 +42,7 @@
     "MixinGuiInventoryMove",
     "MixinGuiLinkConfirmation",
     "MixinHudCinematic",
+    "MixinHudMusic",
     "MixinItemStack",
     "MixinKeyMapping",
     "MixinKeyboardHandlerCinematic",
